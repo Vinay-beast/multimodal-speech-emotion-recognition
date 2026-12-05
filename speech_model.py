@@ -1,4 +1,4 @@
-"""Checkpoint-compatible layers from Final_code.ipynb."""
+"""Checkpoint-compatible layers from multimodal_speech_emotion_recognition.ipynb."""
 
 import torch
 from torch import nn

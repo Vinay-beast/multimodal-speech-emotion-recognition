@@ -1,6 +1,12 @@
-# Speech Emotion Recognition using HuBERT and DistilBERT
+# Multimodal Speech-Text Emotion Recognition with Stress and Engagement Analytics using Transformer Models
 
 A local web app that predicts an emotion from a speech clip and its transcript. It classifies **angry, excited, frustrated, happy, neutral, and sad** and estimates **valence, arousal, and dominance** on a 1–5 scale.
+
+## Dataset
+
+The notebook uses the [AbstractTTS IEMOCAP dataset on Hugging Face](https://huggingface.co/datasets/AbstractTTS/IEMOCAP). It provides speech recordings, transcripts, emotion labels, human-rated valence, arousal, and dominance, and precomputed acoustic features.
+
+The notebook retains six emotion classes and splits the data by session. Sessions 1 to 3 are used for training (5,624 clips), Session 4 for validation (2,052 clips), and Session 5 for testing (2,118 clips).
 
 ## Run locally
 
@@ -36,7 +42,7 @@ Keep the model files from your trusted Colab export. The checkpoint and the two 
 | **Attention and gated fusion** | Multi-head attention lets the three branches interact. A learned gate weights the branches for each clip, producing a shared representation for the output heads. |
 | **Emotion and VAD heads** | The classifier predicts one of six labels. The regression head predicts valence (positivity), arousal (activation), and dominance (perceived control). The UI converts the VAD values back to the original 1–5 scale. |
 
-[Final_code.ipynb](Final_code.ipynb) uses [IEMOCAP](https://huggingface.co/datasets/AbstractTTS/IEMOCAP), with Sessions 1–3 for training, Session 4 for validation, and Session 5 for testing. The scaler is fitted on training features. The model is trained jointly on categorical emotion and annotated VAD, and the checkpoint is selected using validation macro F1. The displayed emotion scores are softmax outputs.
+[multimodal_speech_emotion_recognition.ipynb](multimodal_speech_emotion_recognition.ipynb) trains the model jointly on emotion labels and human-rated VAD scores. The acoustic scaler is fitted on training examples, and the best checkpoint is selected using validation macro F1. The app displays the classifier's softmax scores.
 
 The dataset supplied precomputed acoustic features. For new recordings, the app estimates the same five fields from the clip and transcript. The feature recipes may differ from those used in the dataset, which can affect predictions on uploaded audio.
 
