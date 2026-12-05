@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Speech Emotion Recognition</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame header-content">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Speech Emotion Recognition</div>
+      <span class="connection" id="connection" data-status="loading"><i></i><span>Checking model files</span></span>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="intro">
+      <h1>Analyze speech emotion</h1>
+      <p>Record or upload a clip and enter its transcript. The model combines how it sounds with what was said.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="input-title">
+        <h2 id="input-title">Speech input</h2>
+        <form id="speech-form">
+          <div class="clip">
+            <div class="clip-heading"><span id="clip-name">No audio selected</span><span id="clip-time">0:00</span></div>
+            <canvas id="waveform" aria-hidden="true"></canvas>
+            <audio id="playback" controls hidden aria-label="Play the selected clip"></audio>
+          </div>
+          <div class="clip-actions">
+            <button type="button" class="secondary" id="record"><span class="record-mark" aria-hidden="true"></span><span>Record</span></button>
+            <button type="button" class="secondary" id="upload"><span aria-hidden="true">↑</span> Upload audio</button>
+            <input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg" hidden>
+          </div>
+          <p class="hint">The model analyzes the first 10 seconds.</p>
+          <label for="transcript">Transcript</label>
+          <textarea id="transcript" name="transcript" rows="4" maxlength="4000" required placeholder="Enter what was said in the clip."></textarea>
+          <button type="submit" class="primary" id="analyze">Analyze speech <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">Analysis results</h2>
+        <div class="empty" id="empty-result">
+          <span class="empty-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p>Your prediction will appear here.</p>
+          <span>Emotion scores, valence, arousal, and dominance.</span>
+        </div>
+        <div id="result" hidden>
+          <div class="prediction">
+            <div><span class="result-label">Predicted emotion</span><strong id="emotion"></strong></div>
+            <span id="top-score" class="score-badge"></span>
+          </div>
+          <h3>Emotion scores</h3>
+          <div id="emotion-scores" class="readings"></div>
+          <div class="ratings-heading"><h3>Affect ratings</h3><span>1–5 scale</span></div>
+          <div class="ratings" id="ratings"></div>
+          <div class="indicator"><span>Valence and arousal indicator</span><strong id="indicator"></strong></div>
+        </div>
+      </section>
+    </div>
+    <footer>HuBERT · DistilBERT · Acoustic MLP</footer>
+  </main>
+</body>
+</html>
