@@ -36,7 +36,7 @@ Keep the model files from your trusted Colab export. The checkpoint and the two 
 | **Attention and gated fusion** | Multi-head attention lets the three branches interact. A learned gate weights the branches for each clip, producing a shared representation for the output heads. |
 | **Emotion and VAD heads** | The classifier predicts one of six labels. The regression head predicts valence (positivity), arousal (activation), and dominance (perceived control). The UI converts the VAD values back to the original 1–5 scale. |
 
-The training notebook uses [IEMOCAP](https://huggingface.co/datasets/AbstractTTS/IEMOCAP), with Sessions 1–3 for training, Session 4 for validation, and Session 5 for testing. The scaler is fitted on training features. The model is trained jointly on categorical emotion and annotated VAD, and the checkpoint is selected using validation macro F1. The displayed emotion scores are softmax outputs.
+[Final_code.ipynb](Final_code.ipynb) uses [IEMOCAP](https://huggingface.co/datasets/AbstractTTS/IEMOCAP), with Sessions 1–3 for training, Session 4 for validation, and Session 5 for testing. The scaler is fitted on training features. The model is trained jointly on categorical emotion and annotated VAD, and the checkpoint is selected using validation macro F1. The displayed emotion scores are softmax outputs.
 
 The dataset supplied precomputed acoustic features. For new recordings, the app estimates the same five fields from the clip and transcript. The feature recipes may differ from those used in the dataset, which can affect predictions on uploaded audio.
 
